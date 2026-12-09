@@ -1,8 +1,10 @@
 /*
   Dark slate page with a green accent.
-  Hero: heavy Bricolage Grotesque headline, outlined badges, rounded buttons.
+  Hero: heavy Bricolage Grotesque headline over a slanted band of slowly moving
+  colour (drawn by script.js, with a plain CSS gradient underneath it).
   Everything else: condensed uppercase headings (Barlow Condensed) over a
-  Barlow body, with tight squared-off corners.
+  Barlow body, soft rounded cards that lift and glow under the pointer, and
+  faint dashed guide lines running down the page.
 */
 
 /* ---------- Tokens ---------- */
@@ -20,6 +22,15 @@
   --accent: #7fc8ae;
   --accent-hover: #9bd8c1;
   --accent-ink: #0c1a15;
+  --guide: rgb(255 255 255 / 0.055);
+  --grad: linear-gradient(100deg, #7fc8ae, #7cc4f2 45%, #b3a2ff 80%, #7fc8ae);
+
+  --radius: 12px;
+  --shadow:
+    0 30px 60px -30px rgb(0 0 0 / 0.7),
+    0 18px 36px -18px rgb(0 0 0 / 0.55);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nav-h: 61px;
 
   --font-hero: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -93,6 +104,30 @@ a {
   padding: 0 var(--gutter);
 }
 
+/* Dashed guide lines at the column edges, behind all content */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  width: min(100% - var(--gutter) * 2, var(--wrap) - var(--gutter) * 2);
+  margin: 0 auto;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--guide) 1px, transparent 1px) 0 0 /
+    calc((100% - 1px) / 4) 100%;
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 8px);
+  mask-image: repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 8px);
+}
+.hero > .wrap,
+.section > .wrap,
+.footer > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
 .skip {
   position: absolute;
   left: -9999px;
@@ -152,6 +187,20 @@ h2 {
   background: var(--accent);
 }
 
+.quote-lead blockquote p,
+.contact h2 {
+  background: var(--grad) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 12s linear infinite;
+}
+@keyframes sheen {
+  to {
+    background-position: 200% 0;
+  }
+}
+
 .lede {
   font-size: clamp(1.08rem, 1.6vw, 1.25rem);
   line-height: 1.55;
@@ -165,8 +214,27 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--bg-hero);
   border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s;
+}
+/* Frosted bar. The blur lives on a pseudo-element because backdrop-filter on
+   .nav itself would re-anchor the fixed mobile menu. */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(10 13 17 / 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: opacity 0.3s;
+}
+/* .at-top is set by script.js: the bar is clear while the hero is behind it */
+.nav.at-top {
+  border-bottom-color: transparent;
+}
+.nav.at-top::before {
+  opacity: 0;
 }
 
 .nav-inner {
@@ -206,12 +274,20 @@ h2 {
   color: var(--ink-soft);
   text-decoration: none;
   white-space: nowrap;
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.nav.at-top nav a {
+  color: rgb(255 255 255 / 0.82);
 }
 .nav nav a:hover {
   color: var(--ink);
 }
 .nav nav a.current {
   color: var(--accent);
+  background: rgb(127 200 174 / 0.1);
 }
 
 /* Hamburger button: shown by script.js on narrow screens */
@@ -256,11 +332,11 @@ h2 {
   }
   .nav.has-toggle nav {
     position: fixed;
-    top: 61px;
+    top: var(--nav-h);
     left: -100%;
     width: 100%;
-    height: calc(100vh - 61px);
-    height: calc(100dvh - 61px);
+    height: calc(100vh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
     margin: 0;
     padding: 2rem 0;
     background: rgb(10 13 17 / 0.96);
@@ -296,15 +372,83 @@ h2 {
   .nav.has-toggle nav.active {
     transition: none;
   }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
 }
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  /* slides up under the clear nav bar */
+  margin-top: calc(var(--nav-h) * -1);
   background: var(--bg-hero);
-  padding: clamp(56px, 10vw, 120px) 0 clamp(56px, 8vw, 96px);
+  padding: calc(var(--nav-h) + clamp(56px, 10vw, 120px)) 0 clamp(56px, 8vw, 96px);
+  overflow: hidden;
+}
+
+/* Slanted colour band: full viewport width, from above the nav to just below
+   the buttons on the left, rising to the right so the portrait straddles its
+   edge. The canvas fades in over the static gradient once WebGL is drawing. */
+.hero-bg {
+  position: absolute;
+  z-index: -1;
+  top: -400px;
+  bottom: clamp(-72px, -5vw, -36px);
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  transform: skewY(-7deg);
+  transform-origin: 0 100%;
+  overflow: hidden;
+  background: linear-gradient(115deg, #0b2a3a 0%, #0f6b57 38%, #2a3fa0 72%, #5a3fc0 100%);
+}
+.hero-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-bg canvas.ready {
+  opacity: 1;
+}
+/* darkens the side the text sits on */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 11 15 / 0.62), rgb(8 11 15 / 0.28) 55%, transparent 85%);
+}
+
+.hero-text > *,
+.hero-aside,
+.facts {
+  animation: rise 0.8s var(--ease) both;
+}
+.hero-text > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.hero-text > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.hero-aside {
+  animation-delay: 0.2s;
+}
+.facts {
+  animation-delay: 0.3s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 
 .hero-main {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 280px;
   align-items: center;
@@ -316,14 +460,15 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
   pointer-events: none;
 }
 
 .portrait {
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: var(--shadow);
 }
 
 .hero-meta {
@@ -338,7 +483,7 @@ h2 {
   font-weight: 600;
 }
 .hero-meta span:last-child {
-  color: var(--ink-soft);
+  color: rgb(255 255 255 / 0.72);
 }
 
 h1 {
@@ -353,11 +498,12 @@ h1 span {
   display: block;
 }
 h1 .soft {
-  color: var(--accent);
+  color: #b5f0da;
 }
 
 .hero .lede {
   margin-top: 28px;
+  color: rgb(255 255 255 / 0.84);
 }
 
 .actions {
@@ -370,33 +516,62 @@ h1 .soft {
 .btn {
   display: inline-flex;
   align-items: center;
-  padding: 12px 22px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: transparent;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
   color: var(--ink);
   font-size: 0.98rem;
   font-weight: 600;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s var(--ease);
 }
 .btn:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: rgb(255 255 255 / 0.18);
+}
+.btn:active {
+  transform: scale(0.98);
 }
 .btn.primary {
   background: var(--accent);
-  border-color: var(--accent);
+  box-shadow: 0 8px 24px -8px rgb(127 200 174 / 0.55);
   color: var(--accent-ink);
 }
 .btn.primary:hover {
   background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--accent-ink);
+  box-shadow: 0 10px 28px -8px rgb(127 200 174 / 0.75);
+}
+
+/* Arrow added to buttons and card links by script.js: a chevron that slides
+   forward and grows a tail on hover. */
+.arrow {
+  flex: none;
+  margin-left: 8px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arrow-line {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.arrow-tip {
+  transition: transform 0.2s var(--ease);
+}
+a:hover .arrow-line,
+a:focus-visible .arrow-line {
+  opacity: 1;
+}
+a:hover .arrow-tip,
+a:focus-visible .arrow-tip {
+  transform: translateX(3px);
 }
 
 .facts {
@@ -522,11 +697,19 @@ h1 .soft {
   gap: 8px;
 }
 .chips li {
-  padding: 5px 12px;
+  padding: 5px 13px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.02);
   font-size: 0.9rem;
   line-height: 1.4;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.chips li:hover {
+  border-color: rgb(127 200 174 / 0.5);
+  color: var(--accent);
 }
 
 /* ---------- Cards ---------- */
@@ -548,13 +731,90 @@ h1 .soft {
   gap: 20px;
 }
 
+/* Screenshot in a browser frame, turned slightly until hovered */
+.browser {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
+  transform-origin: 100% 50%;
+  transition: transform 0.6s var(--ease);
+}
+.featured-project:hover .browser {
+  transform: perspective(1400px) rotateY(0deg) rotateX(0deg);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.browser-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.browser-bar p {
+  flex: 1;
+  margin: 0 46px 0 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.card,
+.quote {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.01)), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+/* glow that follows the pointer; --mx/--my are set by script.js */
+.card::before,
+.quote::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    rgb(127 200 174 / 0.13),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.card:hover,
+.quote:hover {
+  border-color: rgb(127 200 174 / 0.35);
+}
+.card:hover::before,
+.quote:hover::before {
+  opacity: 1;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
 .card {
   display: flex;
   flex-direction: column;
   padding: 28px;
-  background: var(--surface);
-  border-top: 3px solid var(--accent);
-  border-radius: 4px;
 }
 .card-kicker {
   font-size: 0.92rem;
@@ -589,6 +849,11 @@ h1 .soft {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.card .card-links a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 .card p a:hover {
   color: var(--accent-hover);
@@ -655,8 +920,6 @@ h1 .soft {
   break-inside: avoid;
   margin-bottom: 20px;
   padding: 26px 28px;
-  background: var(--surface);
-  border-radius: 4px;
 }
 .quote blockquote p {
   font-size: 1rem;
@@ -671,7 +934,8 @@ h1 .soft {
 }
 .principles > div {
   padding-left: 20px;
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid;
+  border-image: linear-gradient(180deg, #7fc8ae, #7cc4f2 60%, #b3a2ff) 1;
 }
 .principles h3 {
   font-size: 1.6rem;
@@ -708,23 +972,39 @@ h1 .soft {
   max-width: 760px;
   margin-bottom: 0;
 }
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+/* soft pools of the hero colours behind the closing line */
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(48% 70% at 88% 110%, rgb(90 63 192 / 0.38), transparent 70%),
+    radial-gradient(44% 64% at 58% 118%, rgb(15 107 87 / 0.5), transparent 70%),
+    radial-gradient(40% 60% at 104% 40%, rgb(42 63 160 / 0.32), transparent 70%);
+  pointer-events: none;
+}
 .contact h2 {
   font-size: clamp(3rem, 8vw, 6rem);
+  /* room for the gradient to paint descenders */
+  padding-bottom: 0.06em;
 }
-/* squared, condensed buttons outside the hero */
-.contact .btn {
-  border-width: 1px;
-  border-radius: 3px;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 11px 24px;
+
+/* Scroll reveal. script.js adds .reveal only to elements still below the fold
+   and removes it again once they have settled. */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
 }
-/* keep the email address readable as typed */
-.contact .btn.primary {
-  text-transform: none;
-  letter-spacing: 0.03em;
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ease) var(--delay, 0s),
+    transform 0.7s var(--ease) var(--delay, 0s);
 }
 
 .footer {
@@ -752,6 +1032,14 @@ h1 .soft {
 @media (max-width: 900px) {
   .featured-project {
     grid-template-columns: 1fr;
+  }
+  .browser,
+  .featured-project:hover .browser {
+    transform: none;
+  }
+  /* the guide lines crowd a narrow column */
+  body::before {
+    display: none;
   }
   /* footer stacks: note on top, then the two short lines */
   .footer-inner {
@@ -838,8 +1126,17 @@ h1 .soft {
 @media print {
   .nav,
   .actions,
-  .skip {
+  .skip,
+  .hero-bg,
+  body::before {
     display: none;
+  }
+  .hero {
+    margin-top: 0;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
   .section {
     padding: 28px 0;

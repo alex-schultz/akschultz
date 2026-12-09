@@ -70,10 +70,11 @@
       <section id="top" class="hero">
         <div class="wrap">
           <div class="hero-main">
+            <div class="hero-bg" aria-hidden="true"><canvas id="gradient"></canvas></div>
             <div class="hero-text">
               <h1>
-                <span>Full-stack engineer.</span>
-                <span class="soft">From the browser to the cluster.</span>
+                <span>Full-stack engineer</span>
+                <span class="soft">From the browser to the cluster</span>
               </h1>
               <p class="lede">
                 I start with the person using it. What they need to do on a phone or a desktop
@@ -137,8 +138,14 @@
                 <a class="btn" href="https://github.com/alex-schultz/sophias-hope-ranch" target="_blank" rel="noopener">View source</a>
               </div>
             </header>
-            <img src="assets/sophias-hope-ranch.webp" width="1536" height="1024" loading="lazy"
-              alt="Sophia’s Hope Ranch logo over a sunlit pasture. Healing Families. Restoring Hope." />
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <p>sophiashoperanch.org</p>
+              </div>
+              <img src="assets/sophias-hope-ranch.webp" width="1536" height="1024" loading="lazy"
+                alt="Sophia’s Hope Ranch logo over a sunlit pasture. Healing Families. Restoring Hope." />
+            </div>
           </div>
           <h3 class="sub">Study tools I built</h3>
           <div class="project-grid">

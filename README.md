@@ -9,9 +9,12 @@ Plain HTML, CSS, and JavaScript. No framework, no build step, no dependencies.
 
 - `index.html`: the whole page, including all copy. By design it contains no
   employer names or dates.
-- `styles.css`: design tokens (dark slate, green accent) and all styling.
-- `script.js`: highlights the current section in the nav and sets the footer
-  year. The page reads fine without it.
+- `styles.css`: design tokens (dark slate, green accent) and all styling,
+  including the hover and scroll-reveal transitions.
+- `script.js`: the mobile menu, the current-section highlight in the nav, the
+  moving WebGL gradient behind the hero, scroll reveals, the pointer glow on
+  cards, and the footer year. The page reads fine without it, and motion is
+  switched off for visitors who ask for reduced motion.
 - `assets/portrait.jpg`: hero photo.
 - `favicon.svg`: favicon.
 
