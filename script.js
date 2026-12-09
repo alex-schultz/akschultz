@@ -155,14 +155,16 @@
     }
   }
 
-  startGradient(document.getElementById('gradient'), reducedMotion)
+  for (const canvas of document.querySelectorAll('canvas.wash')) {
+    startGradient(canvas, reducedMotion)
+  }
 
   // Keep the footer year current.
   const year = document.getElementById('year')
   if (year) year.textContent = String(new Date().getFullYear())
 })()
 
-// Hero background: a slow wash of colour drawn in WebGL. Without WebGL the
+// Hero and testimonial bands: a slow wash of colour drawn in WebGL. Without WebGL the
 // CSS gradient behind the canvas stays as it is.
 function startGradient(canvas, still) {
   if (!canvas) return
