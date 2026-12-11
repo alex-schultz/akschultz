@@ -53,11 +53,14 @@
       }
       menu.classList.remove('active')
       toggle.setAttribute('aria-expanded', 'false')
+      document.documentElement.classList.remove('menu-open')
     }
 
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('active')
       toggle.setAttribute('aria-expanded', String(open))
+      // styles.css parks the name in the header while the menu covers the hero
+      document.documentElement.classList.toggle('menu-open', open)
     })
 
     // Close when a link is chosen, on Escape, and when keyboard focus leaves
@@ -83,6 +86,47 @@
     const setAtTop = () => header.classList.toggle('at-top', window.scrollY < 8)
     setAtTop()
     window.addEventListener('scroll', setAtTop, { passive: true })
+  }
+
+  // The name starts above the hero headline, over the hidden copy in the h1,
+  // and docks into the header as the page scrolls. The movement itself is CSS
+  // (position: sticky), so it stays locked to the scroll. This only measures
+  // where the name starts and, over the last stretch before it docks, how far
+  // along it is, which styles.css turns into its size, spacing and colour.
+  const dock = document.querySelector('.name-dock')
+  const slot = document.querySelector('.h1-name')
+  if (dock && slot) {
+    const root = document.documentElement
+    let travel = 0
+    let shown = -1
+
+    const update = () => {
+      const range = Math.min(travel, 140) || 1
+      const t = Math.min(1, Math.max(0, (window.scrollY - (travel - range)) / range))
+      if (t === shown) return
+      shown = t
+      // ease in and out, so the change starts and settles gently
+      dock.style.setProperty('--dock', (t * t * (3 - 2 * t)).toFixed(3))
+      root.classList.toggle('name-docked', t === 1)
+    }
+
+    const measure = () => {
+      // offsetTop ignores transforms, so the hero's entrance animation can't skew it
+      let middle = slot.offsetHeight / 2
+      for (let el = slot; el; el = el.offsetParent) middle += el.offsetTop
+      travel = Math.max(0, Math.round(middle - dock.offsetHeight / 2))
+      dock.style.setProperty('--name-y', `${travel}px`)
+      shown = -1
+      update()
+    }
+
+    measure()
+    root.classList.add('name-flies')
+    window.addEventListener('scroll', update, { passive: true })
+    // the headline moves when the window resizes or the web fonts arrive
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(slot.closest('.hero'))
+    else window.addEventListener('resize', measure)
+    if (document.fonts) document.fonts.ready.then(measure)
   }
 
   // Hover arrow on buttons and card links.
@@ -124,7 +168,7 @@
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const targets = document.querySelectorAll(
       '.section-head, .sub, .card, .depth > li, .breadth-grid > div, .principles > div, ' +
-        '.quote-lead, .quote, .interests > div, .contact .actions',
+        '.quote-lead, .quotes, .interests > div, .contact .actions',
     )
     const revealer = new IntersectionObserver(
       (entries) => {
@@ -153,6 +197,35 @@
       el.classList.add('reveal')
       revealer.observe(el)
     }
+  }
+
+  // Testimonials row: it scrolls sideways on its own (swipe, trackpad, arrow
+  // keys). The buttons move it one card at a time and switch off at each end.
+  const row = document.querySelector('.quotes')
+  const rowNav = document.querySelector('.quotes-nav')
+  if (row && rowNav) {
+    const buttons = [...rowNav.querySelectorAll('button')]
+    const setEnds = () => {
+      const max = row.scrollWidth - row.clientWidth
+      for (const button of buttons) {
+        button.disabled =
+          button.dataset.dir === '-1' ? row.scrollLeft <= 2 : row.scrollLeft >= max - 2
+      }
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const card = row.querySelector('.quote')
+        const step = card.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)
+        row.scrollBy({
+          left: step * Number(button.dataset.dir),
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        })
+      })
+    }
+    row.addEventListener('scroll', setEnds, { passive: true })
+    window.addEventListener('resize', setEnds)
+    setEnds()
+    rowNav.hidden = false
   }
 
   for (const canvas of document.querySelectorAll('canvas.wash')) {

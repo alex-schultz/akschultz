@@ -11,14 +11,33 @@ Plain HTML, CSS, and JavaScript. No framework, no build step, no dependencies.
   employer names or dates.
 - `styles.css`: design tokens (dark slate, green accent) and all styling,
   including the hover and scroll-reveal transitions.
-- `script.js`: the mobile menu, the current-section highlight in the nav, the
+- `script.js`: the name that starts above the hero headline and docks into the
+  header on scroll, the arrow buttons for the testimonials row, the mobile menu, the current-section highlight in the nav, the
   moving WebGL gradient behind the hero, scroll reveals, the pointer glow on
   cards, and the footer year. The page reads fine without it, and motion is
   switched off for visitors who ask for reduced motion.
-- `assets/portrait.jpg`: hero photo.
-- `favicon.svg`: favicon.
+- `assets/alex-schultz.webp` and `alex-schultz-320.webp`: hero photo at 640 and
+  320 pixels wide. The browser picks one through `srcset`.
+- `assets/alex-schultz-og.jpg`: the 1200x630 picture shown when the link is
+  shared.
+- `assets/fonts/`: Bricolage Grotesque, Barlow, and Barlow Condensed (Latin
+  subsets, SIL Open Font License), declared at the top of `styles.css`. Nothing
+  loads from Google Fonts.
+- `favicon.svg`, `favicon.ico`, `favicon-96x96.png`, `apple-touch-icon.png`:
+  icons.
+- `404.html`: shown by GitHub Pages for any address that does not exist.
+- `robots.txt`, `sitemap.xml`: for search engines.
 
-Fonts (Bricolage Grotesque, Barlow, Barlow Condensed) load from Google Fonts.
+## Search engines
+
+- The `<script type="application/ld+json">` block in the head of `index.html`
+  describes who the page is about (name, role, city, degree, skills, profile
+  links). When the copy changes, change it there too, and add new public
+  profiles to `sameAs`.
+- When the page content changes, update `dateModified` in that block and
+  `lastmod` in `sitemap.xml`.
+- Each section label ("Expertise", "Approach") sits inside its `<h2>` so the
+  heading names the section. Keep that pattern for new sections.
 
 ## Preview locally
 

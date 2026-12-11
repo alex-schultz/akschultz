@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Alex Schultz | Software Engineer</title>
+    <title>Alex Schultz | Full-Stack Software Engineer in San Antonio</title>
     <script>
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -15,29 +15,131 @@
       name="description"
       content="Alex Schultz is a full-stack software engineer in San Antonio, Texas, working across frontend, backend APIs, developer tooling, and cloud platforms."
     />
-    <meta property="og:title" content="Alex Schultz | Software Engineer" />
+    <meta property="og:title" content="Alex Schultz | Full-Stack Software Engineer in San Antonio" />
     <meta
       property="og:description"
       content="Full-stack engineer working across frontend, backend APIs, developer tooling, and cloud platforms."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://akschultz.com/" />
+    <meta property="og:site_name" content="Alex Schultz" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://akschultz.com/assets/alex-schultz-og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Alex Schultz, full-stack software engineer in San Antonio, Texas"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0f1318" />
     <link rel="canonical" href="https://akschultz.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- The two fonts the first screen needs; the rest load from styles.css. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="assets/fonts/bricolage-grotesque-700-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Lets styles.css hold the name back until script.js has placed it over the headline. -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+    <!-- Tells search engines who this page is about. Keep it in step with the copy below. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://akschultz.com/#website",
+            "url": "https://akschultz.com/",
+            "name": "Alex Schultz",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://akschultz.com/#profile",
+            "url": "https://akschultz.com/",
+            "name": "Alex Schultz | Full-Stack Software Engineer in San Antonio",
+            "isPartOf": { "@id": "https://akschultz.com/#website" },
+            "inLanguage": "en",
+            "dateModified": "2026-12-11",
+            "mainEntity": { "@id": "https://akschultz.com/#alex" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://akschultz.com/#alex",
+            "name": "Alex Schultz",
+            "alternateName": "Alexander Keith Schultz",
+            "givenName": "Alexander",
+            "additionalName": "Keith",
+            "familyName": "Schultz",
+            "url": "https://akschultz.com/",
+            "image": "https://akschultz.com/assets/alex-schultz.webp",
+            "jobTitle": "Software Engineer",
+            "description": "Full-stack software engineer in San Antonio, Texas, working across frontend, backend APIs, developer tooling, and cloud platforms.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "San Antonio",
+              "addressRegion": "TX",
+              "addressCountry": "US"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Oregon State University",
+              "url": "https://oregonstate.edu/"
+            },
+            "memberOf": {
+              "@type": "NGO",
+              "name": "Sophia's Hope Ranch",
+              "url": "https://sophiashoperanch.org/"
+            },
+            "knowsAbout": [
+              "Full-stack software engineering",
+              "Frontend development",
+              "Angular",
+              "Vue",
+              "TypeScript",
+              "Backend and API development",
+              "Java",
+              "Spring Boot",
+              "Python",
+              "Go",
+              "Node.js",
+              "GraphQL",
+              "Developer tooling and command-line tools",
+              "Amazon Web Services",
+              "Kubernetes",
+              "Terraform",
+              "Test-driven development",
+              "Agentic software development"
+            ],
+            "sameAs": ["https://github.com/alex-schultz"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="nav">
-      <div class="wrap nav-inner">
+    <!-- The name is one sticky element. script.js starts it over the hidden name in the
+         h1, and it scrolls up with the page until it pins into the header. -->
+    <div class="name-rail">
+      <div class="wrap name-dock">
         <a class="nav-name" href="#top">Alex Schultz</a>
+      </div>
+    </div>
+    <header class="nav">
+      <!-- data-name reserves the docked name's width in the bar -->
+      <div class="wrap nav-inner" data-name="Alex Schultz">
         <button
           class="nav-toggle"
           type="button"
@@ -73,6 +175,7 @@
             <div class="hero-bg" aria-hidden="true"><canvas class="wash"></canvas></div>
             <div class="hero-text">
               <h1>
+                <span class="h1-name">Alex Schultz</span>
                 <span>Full-stack engineer</span>
                 <span class="soft">From the browser to the cluster</span>
               </h1>
@@ -88,10 +191,13 @@
             <div class="hero-aside">
               <img
                 class="portrait"
-                src="assets/portrait.jpg"
+                src="assets/alex-schultz.webp"
+                srcset="assets/alex-schultz-320.webp 320w, assets/alex-schultz.webp 640w"
+                sizes="(max-width: 900px) 104px, 280px"
                 alt="Alex Schultz outdoors at sunset, with a lake and mountains behind"
-                width="800"
-                height="1000"
+                width="640"
+                height="800"
+                fetchpriority="high"
               />
               <p class="hero-meta">
                 <span>Software Engineer</span>
@@ -190,8 +296,10 @@
       <section id="expertise" class="section">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow">Expertise</p>
-            <h2>Where I go deep</h2>
+            <h2>
+              <span class="eyebrow">Expertise</span>
+              Where I go deep
+            </h2>
             <p>Five areas I know well enough to make the hard calls in, and to teach.</p>
           </header>
           <ol class="depth">
@@ -387,8 +495,10 @@
       <section id="approach" class="section">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow">Approach</p>
-            <h2>How I work</h2>
+            <h2>
+              <span class="eyebrow">Approach</span>
+              How I work
+            </h2>
           </header>
           <div class="principles">
             <div class="card">
@@ -431,8 +541,10 @@
       <section id="testimonials" class="section tinted">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow">Testimonials</p>
-            <h2>In their words</h2>
+            <h2>
+              <span class="eyebrow">Testimonials</span>
+              In their words
+            </h2>
             <p>What managers and teammates have said about working with me.</p>
           </header>
           <figure class="quote-lead">
@@ -447,24 +559,9 @@
               my own output.
             </p>
           </figure>
-          <div class="quotes">
-            <figure class="quote">
-              <blockquote>
-                <p>
-                  “Going to miss having you on the team. You are my go to for all team related process and behavior. I am really impressed with your amazing growth in the past year. You have amazing soft skills and have grown by leaps and bounds. Based on your skills I see you moving into the managerial space (if you so please) soon.”
-                </p>
-              </blockquote>
-              <figcaption>Former manager</figcaption>
-              <p class="quote-gloss">P.S. I have no desire to enter the management space. IC is where I thrive :)</p>
-            </figure>
-            <figure class="quote">
-              <blockquote>
-                <p>
-                  “When Alex finds gaps, he doesn't tear people down, he lifts them up. Instead of critiquing nonconformance to our team's practices, he recognized a teammate in struggle and took steps to ensure we are working together on tasks and showing them the ropes. This isn't just an example of being a great teammate, but it's also in my opinion a leadership quality that you should continue to grow in your career.”
-                </p>
-              </blockquote>
-              <figcaption>Former colleague</figcaption>
-            </figure>
+          <!-- A row that scrolls sideways. Most visitors read only the first two or
+               three, so the strongest quotes go first. script.js shows the arrow buttons. -->
+          <div class="quotes" role="region" aria-label="More testimonials" tabindex="0">
             <figure class="quote">
               <blockquote>
                 <p>
@@ -484,7 +581,7 @@
             <figure class="quote">
               <blockquote>
                 <p>
-                  “Alex has done a great job with holding everyone on the dev team accountable. He has stepped up into a scrum master like role and his organizational skills have been a great benefit for standups and other scrum ceremonies. In addition to the scrum master role, he has been great at doing thorough code reviews, helping to ensure that the product we are putting out there is high quality.”
+                  “Our payment services were lacking a full enumeration of payment types in its test suite for a while. Thanks to your awesome efforts getting payment sample data from Adyen, and in particular the way you abstracted it into our test suite, not only do we have all our bases covered but our test reports are providing useful integration guides for active sprint work from our API consumers thanks to how they can easily see the payloads.”
                 </p>
               </blockquote>
               <figcaption>Former colleague</figcaption>
@@ -492,7 +589,24 @@
             <figure class="quote">
               <blockquote>
                 <p>
-                  “Our payment services were lacking a full enumeration of payment types in its test suite for a while. Thanks to your awesome efforts getting payment sample data from Adyen, and in particular the way you abstracted it into our test suite, not only do we have all our bases covered but our test reports are providing useful integration guides for active sprint work from our API consumers thanks to how they can easily see the payloads.”
+                  “When Alex finds gaps, he doesn't tear people down, he lifts them up. Instead of critiquing nonconformance to our team's practices, he recognized a teammate in struggle and took steps to ensure we are working together on tasks and showing them the ropes. This isn't just an example of being a great teammate, but it's also in my opinion a leadership quality that you should continue to grow in your career.”
+                </p>
+              </blockquote>
+              <figcaption>Former colleague</figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>
+                <p>
+                  “Going to miss having you on the team. You are my go to for all team related process and behavior. I am really impressed with your amazing growth in the past year. You have amazing soft skills and have grown by leaps and bounds. Based on your skills I see you moving into the managerial space (if you so please) soon.”
+                </p>
+              </blockquote>
+              <figcaption>Former manager</figcaption>
+              <p class="quote-gloss">P.S. I have no desire to enter the management space. IC is where I thrive :)</p>
+            </figure>
+            <figure class="quote">
+              <blockquote>
+                <p>
+                  “Alex has done a great job with holding everyone on the dev team accountable. He has stepped up into a scrum master like role and his organizational skills have been a great benefit for standups and other scrum ceremonies. In addition to the scrum master role, he has been great at doing thorough code reviews, helping to ensure that the product we are putting out there is high quality.”
                 </p>
               </blockquote>
               <figcaption>Former colleague</figcaption>
@@ -514,6 +628,18 @@
               <figcaption>Former colleague</figcaption>
             </figure>
           </div>
+          <div class="quotes-nav" hidden>
+            <button class="round-btn" type="button" data-dir="-1" aria-label="Previous testimonials">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M10 3L5 8l5 5" />
+              </svg>
+            </button>
+            <button class="round-btn" type="button" data-dir="1" aria-label="Next testimonials">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M6 3l5 5-5 5" />
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -521,8 +647,10 @@
       <section id="community" class="section">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow">Community</p>
-            <h2>Giving back</h2>
+            <h2>
+              <span class="eyebrow">Community</span>
+              Giving back
+            </h2>
             <p>Work is one way to be useful. These are some of the others that matter to me.</p>
           </header>
           <div class="community-grid">
@@ -571,8 +699,10 @@
       <section id="interests" class="section">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow">Interests</p>
-            <h2>Away from the keyboard</h2>
+            <h2>
+              <span class="eyebrow">Interests</span>
+              Away from the keyboard
+            </h2>
           </header>
           <dl class="interests">
             <div>
@@ -615,8 +745,10 @@
       <section id="contact" class="section contact">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow">Contact</p>
-            <h2>Let’s build something great.</h2>
+            <h2>
+              <span class="eyebrow">Contact</span>
+              Let’s build something great.
+            </h2>
             <p>
               The best way to reach me is email. I read everything and promptly reply to most of it.
             </p>
@@ -631,10 +763,6 @@
     <footer class="footer">
       <div class="wrap footer-inner">
         <span>© <span id="year">2026</span> Alexander Keith Schultz</span>
-        <p class="footer-note">
-          Built with vanilla HTML, CSS, and JavaScript. Part of being a good software engineer is
-          picking the right tool for the job, and a static page doesn't need a framework.
-        </p>
         <span>San Antonio, Texas</span>
       </div>
     </footer>
