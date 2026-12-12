@@ -83,7 +83,7 @@
   --surface: #1a212a;
   --ink: #eaeef2;
   --ink-soft: #a7b1bd;
-  --ink-faint: #707c8a;
+  --ink-faint: #8c98a6;
   --line: #28313c;
   --accent: #7fc8ae;
   --accent-hover: #9bd8c1;
@@ -817,7 +817,6 @@ a:focus-visible .arrow-tip {
 }
 .depth > li {
   counter-increment: depth;
-  transition: background 0.3s;
   display: grid;
   grid-template-columns: minmax(220px, 1fr) 2fr;
   gap: 8px 32px;
@@ -826,10 +825,6 @@ a:focus-visible .arrow-tip {
 }
 .depth > li:last-child {
   border-bottom: 1px solid var(--line);
-}
-
-.depth > li:hover {
-  background: linear-gradient(90deg, rgb(127 200 174 / 0.06), transparent 75%);
 }
 .depth-title::before {
   content: counter(depth, decimal-leading-zero);
