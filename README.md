@@ -34,8 +34,9 @@ Plain HTML, CSS, and JavaScript. No framework, no build step, no dependencies.
   describes who the page is about (name, role, city, degree, skills, profile
   links). When the copy changes, change it there too, and add new public
   profiles to `sameAs`.
-- When the page content changes, update `dateModified` in that block and
-  `lastmod` in `sitemap.xml`.
+- When the page content changes, set `dateModified` to the full ISO 8601 timestamp
+  of the edit, including the time zone (e.g. `2026-12-12T08:50:35-06:00`).
+  Use the corresponding date (`2026-12-12`) for `lastmod` in `sitemap.xml`.
 - Each section label ("Expertise", "Approach") sits inside its `<h2>` so the
   heading names the section. Keep that pattern for new sections.
 
